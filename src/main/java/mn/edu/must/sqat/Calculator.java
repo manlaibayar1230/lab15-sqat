@@ -18,8 +18,28 @@ public final class Calculator {
         return a - b;
     }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * @throws ArithmeticException үр дүн int-ийн хязгаараас хэтэрвэл (чимээгүй overflow-оос сэргийлнэ)
+     */
+    public int multiply(int a, int b) {
+        return Math.multiplyExact(a, b);
+    }
 
-    // TODO (PR #1): divide(int a, int b) нэмэх
-    //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+    /**
+     * Бүхэл тооны хуваалт: Java-гийн {@code /} шиг 0 руу таслана (divide(-7, 2) == -3).
+     *
+     * @throws IllegalArgumentException b == 0 үед
+     * @throws ArithmeticException divide(Integer.MIN_VALUE, -1) — үр дүн int-д багтахгүй
+     */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        if (a == Integer.MIN_VALUE && b == -1) {
+            throw new ArithmeticException("int overflow: " + a + " / " + b);
+        }
+        return a / b;
+    }
 }
